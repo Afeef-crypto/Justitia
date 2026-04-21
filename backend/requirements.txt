@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic
+numpy
+scipy
+reportlab
+python-multipart
+python-dotenv

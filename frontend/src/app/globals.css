@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0A0A0B;
+  --foreground: #ededed;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Outfit', sans-serif;
+}
+
+@layer utilities {
+  .bg-glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+  .text-glow-cyan {
+    @apply text-[#00D1FF] drop-shadow-[0_0_8px_rgba(0,209,255,0.5)];
+  }
+}
+
+/* Custom Animations */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.3; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s infinite;
+}
