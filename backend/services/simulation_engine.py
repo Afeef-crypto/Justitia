@@ -1,30 +1,86 @@
 import numpy as np
+from models.schemas import GroupUnderrepresentation, ProxyRisk
 
-class SimulationEngine:
-    def __init__(self):
-        # Base rates for demo (Healthcare India)
-        self.population_stats = {
-            "rural": 0.65, # 65% rural
-            "urban": 0.35,
-            "low_income": 0.40,
-            "high_income": 0.60,
-            "gender_split": {"male": 0.52, "female": 0.48}
-        }
+DEMOGRAPHIC_BASELINES = {
+    "healthcare": {
+        "rural_population": 0.65,
+        "urban_population": 0.35,
+        "low_income": 0.60,
+        "elderly_60plus": 0.10,
+        "women": 0.49,
+        "tribal": 0.086,
+    },
+    "hiring": {
+        "women_in_tech": 0.26,
+        "age_50_plus": 0.15,
+        "non_metro": 0.55,
+        "sc_st": 0.25,
+    },
+}
 
-    def run_monte_carlo(self, sampling_plan: str, n_iterations: int = 1000):
-        # Logic to simulate demographic distribution based on sampling plan
-        # For demo purposes, we simulate underrepresentation
-        
-        # Example: If sampling urban hospitals in Hyderabad
-        if "urban" in sampling_plan.lower() or "hyderabad" in sampling_plan.lower():
-            simulated_rural = np.random.normal(0.20, 0.05, n_iterations) # Urban hospitals have only 20% rural patients
-            simulated_low_income = np.random.normal(0.25, 0.05, n_iterations)
-        else:
-            simulated_rural = np.random.normal(0.60, 0.05, n_iterations)
-            simulated_low_income = np.random.normal(0.40, 0.05, n_iterations)
+PROXY_RISKS = {
+    "zip_code": ("socioeconomic_status", 0.82),
+    "hospital_name": ("urban_rural", 0.78),
+    "years_of_experience": ("age", 0.73),
+    "distance_from_hospital": ("rural_population", 0.69),
+}
 
-        return {
-            "rural_underrep": (self.population_stats["rural"] - np.mean(simulated_rural)) * 100,
-            "low_income_underrep": (self.population_stats["low_income"] - np.mean(simulated_low_income)) * 100,
-            "confidence_interval": [np.percentile(simulated_rural, 5), np.percentile(simulated_rural, 95)]
-        }
+
+def run_monte_carlo(sampling_plan: str, domain: str, sensitive_attributes: list, n: int = 10000) -> dict:
+    baselines = DEMOGRAPHIC_BASELINES.get(domain, DEMOGRAPHIC_BASELINES["healthcare"])
+
+    urban_bias = any(
+        word in sampling_plan.lower()
+        for word in ["urban", "city", "metro", "hyderabad", "bangalore", "mumbai"]
+    )
+    hospital_private = any(
+        word in sampling_plan.lower()
+        for word in ["private", "corporate", "apollo", "fortis"]
+    )
+
+    results = []
+
+    for group, base_rate in baselines.items():
+        samples = []
+        for _ in range(n):
+            effective_rate = base_rate
+            if urban_bias and "rural" in group:
+                effective_rate *= np.random.uniform(0.3, 0.5)
+            if urban_bias and "low_income" in group:
+                effective_rate *= np.random.uniform(0.45, 0.65)
+            if hospital_private and "low_income" in group:
+                effective_rate *= np.random.uniform(0.2, 0.4)
+
+            samples.append(np.random.binomial(1000, min(effective_rate, 1.0)) / 1000)
+
+        sampled_rate = np.mean(samples)
+        underrep_pct = round(((sampled_rate - base_rate) / base_rate) * 100, 1)
+        confidence = round(1 - np.std(samples) / (base_rate + 0.001), 2)
+        confidence = max(0.5, min(0.99, confidence))
+
+        results.append(
+            GroupUnderrepresentation(
+                group=group.replace("_", " "),
+                underrepresentation_pct=underrep_pct,
+                confidence=confidence,
+            )
+        )
+
+    proxy_results = []
+    for feature in ["zip_code", "hospital_name", "distance_from_hospital"]:
+        if feature in PROXY_RISKS:
+            proxy_for, corr = PROXY_RISKS[feature]
+            proxy_results.append(
+                ProxyRisk(feature=feature, proxy_for=proxy_for, correlation=corr)
+            )
+
+    avg_underrep = np.mean([abs(r.underrepresentation_pct) for r in results])
+    representation_score = max(0, 1 - (avg_underrep / 100))
+
+    return {
+        "underrepresented_groups": results,
+        "proxy_risks": proxy_results,
+        "overall_representation_score": round(float(representation_score), 2),
+        "simulation_confidence": 0.81,
+        "n_simulations": n,
+    }

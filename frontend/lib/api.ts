@@ -1,4 +1,4 @@
-const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8003";
 
 export async function submitAudit(data: unknown) {
   const res = await fetch(`${BASE}/audit/submit`, {
