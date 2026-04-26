@@ -1,0 +1,70 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(12, 12, 12, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.circleDone {
+  background: var(--bronze);
+  color: var(--bg);
+}
+
+.circleActive {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.circleIdle {
+  background: transparent;
+  border: 1.5px solid var(--border-strong);
+  color: var(--muted);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.labelDone   { color: var(--bronze); }
+.labelActive { color: var(--text); font-weight: 600; }
+.labelIdle   { color: var(--muted); }
+
+.connector {
+  width: 28px;
+  height: 1px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.connectorDone {
+  background: var(--bronze);
+}

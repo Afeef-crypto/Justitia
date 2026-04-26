@@ -1,0 +1,241 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* JSON panel */
+.jsonPanel {
+  background: var(--indigo);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.jsonHeader {
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.charterId {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: rgba(160, 160, 160, 0.6);
+  letter-spacing: 0.5px;
+}
+
+.collapseBtn {
+  background: none;
+  border: none;
+  color: rgba(160, 160, 160, 0.4);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.collapseBtn:hover {
+  color: rgba(160, 160, 160, 0.85);
+}
+
+.jsonBody {
+  padding: 20px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: rgba(160, 160, 160, 0.75);
+  overflow-x: auto;
+  max-height: 520px;
+  overflow-y: auto;
+  line-height: 1.65;
+  white-space: pre;
+}
+
+/* Summary panel */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.summaryCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.summaryLabel {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+/* Risk meter */
+.riskRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.riskScoreLabel {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.riskNum {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.riskNumRed   { color: var(--red); }
+.riskNumAmber { color: var(--amber); }
+.riskNumTeal  { color: var(--teal); }
+
+.meterTrack {
+  height: 5px;
+  background: var(--border-strong);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.meterFill {
+  height: 100%;
+  width: var(--meter-w, 0%);
+  background: var(--meter-color, var(--red));
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.meterLabels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Gate decision */
+.gatePill {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 100px;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.gateBlock { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red);   }
+.gatePass  { background: var(--teal-bg);  color: var(--teal);  border: 1px solid var(--teal);  }
+.gateCond  { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); }
+
+.gateReasoning {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* At-risk groups */
+.riskGroupList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.riskGroupItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.riskDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+}
+
+/* Mitigations */
+.mitigationList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mitigationItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.mitigationArrow {
+  color: var(--bronze);
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-weight: 700;
+}
+
+/* Download buttons */
+.downloadRow {
+  display: flex;
+  gap: 10px;
+}
+
+.btnDownload {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btnDownload:hover {
+  transform: scale(1.02);
+  opacity: 0.85;
+}
+
+.btnJson {
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+}
+
+.btnPdf {
+  background: var(--bronze);
+  border: none;
+  color: var(--bg);
+}

@@ -1,0 +1,79 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 32px;
+}
+
+.header {
+  margin-bottom: 36px;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--bronze);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--text);
+  margin: 0 0 10px;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 32px;
+}
+
+.btn {
+  padding: 12px 28px;
+  background: var(--text);
+  border: none;
+  border-radius: 100px;
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.02);
+  opacity: 0.88;
+}
+
+.btnDisabled {
+  background: var(--border-strong);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.btnDisabled:hover {
+  transform: none;
+  opacity: 1;
+}
+
+.empty {
+  text-align: center;
+  font-family: var(--font-body);
+  color: var(--muted);
+  padding: 80px 0;
+  font-size: 15px;
+}

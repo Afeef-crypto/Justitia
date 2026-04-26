@@ -1,8 +1,10 @@
 fastapi
-uvicorn
+uvicorn[standard]
 pydantic
+google-generativeai
+reportlab
 numpy
 scipy
-reportlab
-python-multipart
 python-dotenv
+python-multipart
+httpx

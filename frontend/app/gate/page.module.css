@@ -1,0 +1,226 @@
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 56px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--bronze);
+  text-transform: uppercase;
+  margin-bottom: 48px;
+  align-self: flex-start;
+}
+
+.badgeWrap {
+  margin: 0 0 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.decisionLabel {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.decisionText {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 10vw, 96px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -2px;
+  transition: color 0.4s ease;
+}
+
+.decisionBlock  { color: var(--red); }
+.decisionPass   { color: var(--teal); }
+.decisionCond   { color: var(--amber); }
+
+.decisionSub {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.passNote {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--teal);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.panel {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 16px;
+}
+
+.panelTitle {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.riskRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.riskLabel {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.riskValue {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.riskValueRed   { color: var(--red); }
+.riskValueAmber { color: var(--amber); }
+.riskValueTeal  { color: var(--teal); }
+
+.riskBarTrack {
+  height: 6px;
+  background: var(--border-strong);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.riskBarFill {
+  height: 100%;
+  width: var(--bar-w, 0%);
+  background: var(--bar-color, var(--red));
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.riskThreshold {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.blockList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.blockItem {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--red);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+.blockIcon {
+  flex-shrink: 0;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.mitigationList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mitigationItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.mitigationCheck {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+  appearance: none;
+  accent-color: var(--teal);
+  transition: border-color 0.15s;
+}
+
+.mitigationCheck:checked {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.applyBtn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: var(--text);
+  border: none;
+  border-radius: 100px;
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.applyBtn:hover {
+  transform: scale(1.01);
+  opacity: 0.88;
+}
+
+.applyBtn:disabled {
+  background: var(--border-strong);
+  color: var(--muted);
+  cursor: not-allowed;
+  transform: none;
+  opacity: 1;
+}
+
+.empty {
+  text-align: center;
+  font-family: var(--font-body);
+  color: var(--muted);
+  padding: 80px 0;
+  font-size: 15px;
+}
