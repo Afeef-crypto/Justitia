@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand primaries */
+  --bronze: #A8A8A8;
+  --bronze-dark: #646464;
+  --bronze-light: #D0D0D0;
+  --indigo: #101010;
+
+  /* Backgrounds */
+  --bg: #0C0C0C;
+  --surface: #141414;
+  --surface-dark: #080808;
+  --ivory: #1A1A1A;
+
+  /* Text */
+  --text: #E8E8E8;
+  --graphite: #C2C2C2;
+  --muted: #686868;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.15);
+
+  /* Semantic (verdict colors) */
+  --red: #FF4444;
+  --teal: #00C896;
+  --amber: #F5A623;
+  --red-bg: rgba(255, 68, 68, 0.12);
+  --teal-bg: rgba(0, 200, 150, 0.12);
+  --amber-bg: rgba(245, 166, 35, 0.12);
+
+  /* Fonts */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-body);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.35s; }
+.delay-4 { animation-delay: 0.5s; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
