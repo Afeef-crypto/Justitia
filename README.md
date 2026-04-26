@@ -1,8 +1,8 @@
-# FairLens
+# Justitia
 ### Pre-Design Bias Prevention & Fairness Arbitration System
 **Google Solutions Challenge 2026 · Unbiased AI Decision Track**
 
-FairLens is an infrastructure-first approach to AI fairness. Instead of auditing models after they are trained, FairLens audits the **intent** and **dataset design** before a single row of data is collected.
+Justitia is an infrastructure-first approach to AI fairness. Instead of auditing models after they are trained, Justitia audits the **intent** and **dataset design** before a single row of data is collected.
 
 ## 🗺️ Project Roadmap & Progress
 
