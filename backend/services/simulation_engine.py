@@ -84,3 +84,57 @@ def run_monte_carlo(sampling_plan: str, domain: str, sensitive_attributes: list,
         "simulation_confidence": 0.81,
         "n_simulations": n,
     }
+
+
+def run_monte_carlo_with_fetched_data(
+    sampling_plan: str,
+    domain: str,
+    sensitive_attributes: list,
+    fetched_groups: list,
+    n: int = 10000
+) -> dict:
+    """
+    Same as run_monte_carlo() but uses fetched demographic data
+    instead of hardcoded DEMOGRAPHIC_BASELINES.
+    fetched_groups: list of dicts with keys 'group' and 'population_share'
+    """
+    dynamic_baselines = {g["group"]: g["population_share"] for g in fetched_groups}
+
+    urban_bias = any(w in sampling_plan.lower()
+                     for w in ["urban", "city", "metro", "hyderabad", "bangalore", "private"])
+
+    results = []
+    for group, base_rate in dynamic_baselines.items():
+        samples = []
+        for _ in range(n):
+            effective_rate = base_rate
+            if urban_bias and "rural" in group:
+                effective_rate *= np.random.uniform(0.3, 0.5)
+            if urban_bias and "low_income" in group:
+                effective_rate *= np.random.uniform(0.45, 0.65)
+            samples.append(np.random.binomial(1000, min(effective_rate, 1.0)) / 1000)
+
+        sampled_rate = np.mean(samples)
+        underrep_pct = round(((sampled_rate - base_rate) / base_rate) * 100, 1)
+        confidence = round(max(0.5, min(0.99, 1 - np.std(samples) / (base_rate + 0.001))), 2)
+
+        results.append(GroupUnderrepresentation(
+            group=group.replace("_", " "),
+            underrepresentation_pct=underrep_pct,
+            confidence=confidence
+        ))
+
+    proxy_results = [
+        ProxyRisk(feature=f, proxy_for=p, correlation=c)
+        for f, (p, c) in PROXY_RISKS.items()
+    ]
+
+    avg_underrep = np.mean([abs(r.underrepresentation_pct) for r in results]) if results else 0
+
+    return {
+        "underrepresented_groups": results,
+        "proxy_risks": proxy_results,
+        "overall_representation_score": round(max(0, 1 - avg_underrep / 100), 2),
+        "simulation_confidence": 0.85,
+        "n_simulations": n
+    }

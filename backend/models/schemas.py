@@ -54,6 +54,7 @@ class SimulationRequest(BaseModel):
     sampling_plan: str
     domain: Domain
     sensitive_attributes: List[str]
+    fetched_groups: Optional[List[Dict[str, Any]]] = None
 
 
 class GroupUnderrepresentation(BaseModel):

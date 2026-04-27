@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routes import audit, simulation, arbitration, charter, gate
+from routes import audit, simulation, arbitration, charter, gate, dataset_scan, data_fetch
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -20,6 +20,8 @@ app.include_router(simulation.router, prefix="/simulation")
 app.include_router(arbitration.router, prefix="/arbitration")
 app.include_router(charter.router, prefix="/charter")
 app.include_router(gate.router, prefix="/gate")
+app.include_router(dataset_scan.router, prefix="/dataset")
+app.include_router(data_fetch.router, prefix="/data")
 
 
 @app.get("/")

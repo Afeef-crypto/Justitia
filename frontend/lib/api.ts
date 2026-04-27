@@ -57,3 +57,20 @@ export async function checkGate(charterID: string, mitigationsApplied = false) {
 export function getPdfUrl(charterId: string) {
   return `${BASE}/charter/${charterId}/pdf`;
 }
+
+export async function fetchDomainData(domain: string, geography: string, use_case: string) {
+  const res = await fetch(`${BASE}/data/fetch`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ domain, geography, use_case })
+  })
+  return res.json()
+}
+
+export async function scanDataset(formData: FormData) {
+  const res = await fetch(`${BASE}/dataset/scan`, {
+    method: "POST",
+    body: formData   // no Content-Type header — browser sets multipart boundary
+  })
+  return res.json()
+}

@@ -57,7 +57,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 export default function QuestionnaireForm() {
   const router = useRouter();
-  const { setAuditData, setAuditResult, setSimulationResult, setCurrentStep } = useStore();
+  const { setAuditData, setAuditResult, setSimulationResult, setCurrentStep, fetchedGroups } = useStore();
   const [section, setSection] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -84,6 +84,7 @@ export default function QuestionnaireForm() {
         sampling_plan: form.sampling_plan,
         domain: form.domain,
         sensitive_attributes: form.sensitive_attributes,
+        ...(fetchedGroups ? { fetched_groups: fetchedGroups } : {}),
       });
       setSimulationResult(simResult);
       setCurrentStep(2);

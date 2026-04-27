@@ -33,6 +33,10 @@
   /* Fonts */
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: 'Courier New', Courier, monospace;
+
+  /* Accent */
+  --accent: var(--teal);
 }
 
 * {
@@ -61,6 +65,13 @@ body {
 .delay-2 { animation-delay: 0.2s; }
 .delay-3 { animation-delay: 0.35s; }
 .delay-4 { animation-delay: 0.5s; }
+
+/* Sidebar layout shift */
+body.sidebar-open > main,
+body.sidebar-open > div > main {
+  padding-right: 340px;
+  transition: padding-right 0.25s ease;
+}
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }

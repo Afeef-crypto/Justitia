@@ -37,17 +37,18 @@ export default function Home() {
         </p>
 
         <div className={styles.ctaRow}>
-          <Link href="/audit" className={styles.cta}>
-            Start Audit
-          </Link>
-          <a
-            href="https://github.com/Afeef-crypto/Justitia"
-            className={styles.ctaSecondary}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View Spec
-          </a>
+          <div className={styles.ctaItem}>
+            <Link href="/audit" className={styles.cta}>
+              Start Pre-Design Audit
+            </Link>
+            <span className={styles.ctaLabel}>Before you collect data</span>
+          </div>
+          <div className={styles.ctaItem}>
+            <Link href="/upload" className={styles.ctaSecondary}>
+              Scan Existing Dataset
+            </Link>
+            <span className={styles.ctaLabel}>Already have a CSV?</span>
+          </div>
         </div>
       </div>
 

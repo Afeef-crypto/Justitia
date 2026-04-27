@@ -4,6 +4,7 @@ pydantic
 google-generativeai
 reportlab
 numpy
+pandas
 scipy
 python-dotenv
 python-multipart

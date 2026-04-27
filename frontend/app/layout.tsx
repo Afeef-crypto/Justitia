@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import ProgressBar from "@/components/ProgressBar";
+import ExplainerSidebar from "@/components/ExplainerSidebar";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -33,6 +34,7 @@ export default function RootLayout({
       <body>
         <ProgressBar />
         <main>{children}</main>
+        <ExplainerSidebar />
       </body>
     </html>
   );

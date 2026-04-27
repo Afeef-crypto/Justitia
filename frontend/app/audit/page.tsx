@@ -1,4 +1,5 @@
 import QuestionnaireForm from "@/components/QuestionnaireForm";
+import GeographyFetchPanel from "@/components/GeographyFetchPanel";
 import styles from "./page.module.css";
 
 export default function AuditPage() {
@@ -13,6 +14,7 @@ export default function AuditPage() {
         </p>
       </div>
       <div className={styles.card}>
+        <GeographyFetchPanel />
         <QuestionnaireForm />
       </div>
     </div>

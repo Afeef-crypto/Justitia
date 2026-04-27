@@ -93,6 +93,12 @@ export interface GateResult {
   can_proceed: boolean;
 }
 
+export interface FetchedGroup {
+  group: string;
+  population_share: number;
+  source_note: string;
+}
+
 interface JusticiaStore {
   auditData: AuditData | null;
   auditResult: AuditResult | null;
@@ -101,6 +107,7 @@ interface JusticiaStore {
   charter: Charter | null;
   gateResult: GateResult | null;
   currentStep: number;
+  fetchedGroups: FetchedGroup[] | null;
 
   setAuditData: (data: AuditData) => void;
   setAuditResult: (result: AuditResult) => void;
@@ -109,6 +116,7 @@ interface JusticiaStore {
   setCharter: (charter: Charter) => void;
   setGateResult: (result: GateResult) => void;
   setCurrentStep: (step: number) => void;
+  setFetchedGroups: (groups: FetchedGroup[] | null) => void;
 }
 
 export const useStore = create<JusticiaStore>()(persist((set) => ({
@@ -119,6 +127,7 @@ export const useStore = create<JusticiaStore>()(persist((set) => ({
   charter: null,
   gateResult: null,
   currentStep: 0,
+  fetchedGroups: null,
 
   setAuditData: (data) => set({ auditData: data }),
   setAuditResult: (result) => set({ auditResult: result }),
@@ -127,4 +136,7 @@ export const useStore = create<JusticiaStore>()(persist((set) => ({
   setCharter: (charter) => set({ charter }),
   setGateResult: (result) => set({ gateResult: result }),
   setCurrentStep: (step) => set({ currentStep: step }),
+  setFetchedGroups: (groups) => set({ fetchedGroups: groups }),
 }), { name: "justicia-store" }));
+
+export const useJusticiaStore = useStore;
