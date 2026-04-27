@@ -32,7 +32,7 @@ export default function Home() {
         </h1>
 
         <p className={styles.subtext}>
-          Justicia audits your AI dataset plan before any data is collected.
+          Justitia audits your AI dataset plan before any data is collected.
           Demographic gaps, proxy risks, and fairness conflicts — surfaced at design time.
         </p>
 
@@ -58,7 +58,7 @@ export default function Home() {
           &ldquo;Bias enters at collection, not at training.&rdquo;
         </p>
         <p className={styles.reframeSub}>
-          Unlike AIF360 or Fairlearn, Justicia requires no trained model. It acts at the design stage.
+          Unlike AIF360 or Fairlearn, Justitia requires no trained model. It acts at the design stage.
         </p>
       </div>
 
@@ -76,7 +76,7 @@ export default function Home() {
         <div className={styles.statNum}>5</div>
         <div className={styles.statText}>
           <span className={styles.statLabel}>Audit steps. No data required. Decision in minutes.</span>
-          <span className={styles.statSub}>Pre-design · Justicia · Google Solutions Challenge 2026</span>
+          <span className={styles.statSub}>Pre-design · Justitia · Google Solutions Challenge 2026</span>
         </div>
       </div>
     </div>

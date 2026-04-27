@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
-import { checkGate } from "@/lib/api";
+import { submitAudit, runSimulation, runArbitration, generateCharter, checkGate } from "@/lib/api";
 import styles from "./page.module.css";
 
 const DECISION_CONFIG = {
@@ -24,9 +25,20 @@ function riskColor(score: number) {
 }
 
 export default function GatePage() {
-  const { gateResult, setGateResult, charter } = useStore();
+  const {
+    gateResult, setGateResult,
+    charter, setCharter,
+    auditData, setAuditData,
+    auditResult, setAuditResult,
+    setSimulationResult,
+    setArbitrationResult,
+    fetchedGroups,
+    reset,
+  } = useStore();
   const [loading, setLoading] = useState(false);
   const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const [revisedPlan, setRevisedPlan] = useState("");
+  const [rerunStep, setRerunStep] = useState("");
   const barRef = useRef<HTMLDivElement>(null);
 
   const mitigations = gateResult?.required_mitigations ?? [];
@@ -39,14 +51,54 @@ export default function GatePage() {
     el.style.setProperty("--bar-color", riskBarColor(gateResult.risk_score));
   }, [gateResult]);
 
-  const handleApplyMitigations = async () => {
-    if (!charter) return;
+  const handleRerun = async () => {
+    if (!auditData || !auditResult || !revisedPlan.trim()) return;
     setLoading(true);
     try {
-      const result = await checkGate(charter.charter_id, true);
-      setGateResult(result);
+      const updatedAudit = { ...auditData, sampling_plan: revisedPlan };
+
+      setRerunStep("Re-submitting audit…");
+      const newAuditResult = await submitAudit(updatedAudit);
+      setAuditData(updatedAudit);
+      setAuditResult(newAuditResult);
+
+      setRerunStep("Running simulation…");
+      const newSimResult = await runSimulation({
+        audit_id: newAuditResult.audit_id,
+        sampling_plan: revisedPlan,
+        domain: updatedAudit.domain,
+        sensitive_attributes: updatedAudit.sensitive_attributes,
+        ...(fetchedGroups ? { fetched_groups: fetchedGroups } : {}),
+      });
+      setSimulationResult(newSimResult);
+
+      setRerunStep("Running agent arbitration…");
+      const newArbitration = await runArbitration({
+        audit_id: newAuditResult.audit_id,
+        use_case_profile: newAuditResult.use_case_profile,
+        simulation_results: newSimResult,
+      });
+      setArbitrationResult(newArbitration);
+
+      setRerunStep("Generating charter…");
+      const newCharter = await generateCharter({
+        audit_id: newAuditResult.audit_id,
+        use_case_profile: newAuditResult.use_case_profile,
+        simulation_results: newSimResult,
+        arbitration_results: newArbitration,
+      });
+      setCharter(newCharter);
+
+      setRerunStep("Evaluating gate…");
+      const newGate = await checkGate(newCharter.charter_id);
+      setGateResult(newGate);
+      setChecked({});
+      setRevisedPlan("");
+    } catch (e) {
+      console.error(e);
     } finally {
       setLoading(false);
+      setRerunStep("");
     }
   };
 
@@ -101,9 +153,32 @@ export default function GatePage() {
         </div>
       )}
 
+      {gateResult.can_proceed && (
+        <div className={styles.nextPanel}>
+          <div className={styles.panelTitle}>What&apos;s next</div>
+          <p className={styles.nextHint}>
+            Your dataset collection plan is cleared. Take the charter to your data engineering team and begin collection according to the approved sampling spec.
+          </p>
+          <div className={styles.nextActions}>
+            <Link href="/audit" onClick={reset} className={styles.nextBtnPrimary}>
+              New Audit
+            </Link>
+            <Link href="/upload" className={styles.nextBtnSecondary}>
+              Scan a Dataset
+            </Link>
+            <Link href="/" className={styles.nextBtnGhost}>
+              Home
+            </Link>
+          </div>
+        </div>
+      )}
+
       {mitigations.length > 0 && !gateResult.can_proceed && (
         <div className={styles.panel}>
-          <div className={styles.panelTitle}>Required Mitigations — check all to unlock</div>
+          <div className={styles.panelTitle}>Required Mitigations</div>
+          <p className={styles.mitigationHint}>
+            Check each mitigation you have addressed in your revised sampling plan, then describe the changes below.
+          </p>
           <div className={styles.mitigationList}>
             {mitigations.map((m) => (
               <label key={m} className={styles.mitigationItem}>
@@ -119,14 +194,30 @@ export default function GatePage() {
               </label>
             ))}
           </div>
-          <button
-            type="button"
-            className={styles.applyBtn}
-            disabled={!allChecked || loading}
-            onClick={handleApplyMitigations}
-          >
-            {loading ? "Re-evaluating…" : "Apply Mitigations & Re-evaluate"}
-          </button>
+
+          {allChecked && (
+            <div className={styles.revisedSection}>
+              <label className={styles.revisedLabel}>REVISED SAMPLING PLAN</label>
+              <p className={styles.revisedHint}>
+                Describe your updated data collection approach. Be specific — this replaces your original sampling plan and will be re-simulated.
+              </p>
+              <textarea
+                className={styles.revisedTextarea}
+                value={revisedPlan}
+                onChange={(e) => setRevisedPlan(e.target.value)}
+                placeholder="e.g. Expanded to 12 hospitals across Telangana including 4 rural district hospitals. Applied stratified sampling targeting 40% rural patients. Removed zip_code and hospital_name from feature set. Added community health worker referrals to capture low-income patients."
+                rows={5}
+              />
+              <button
+                type="button"
+                className={styles.applyBtn}
+                disabled={loading || !revisedPlan.trim()}
+                onClick={handleRerun}
+              >
+                {loading ? rerunStep || "Re-evaluating…" : "Re-run Full Audit with Revised Plan"}
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-app = FastAPI(title="Justicia API", version="1.0.0")
+app = FastAPI(title="Justitia API", version="1.0.0")
 
 _extra = os.getenv("ALLOWED_ORIGINS", "")
 origins = [
@@ -35,4 +35,4 @@ app.include_router(data_fetch.router, prefix="/data")
 
 @app.get("/")
 async def root():
-    return {"status": "Justicia API running", "version": "1.0.0"}
+    return {"status": "Justitia API running", "version": "1.0.0"}

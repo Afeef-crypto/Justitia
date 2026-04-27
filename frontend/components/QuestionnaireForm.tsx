@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useStore, AuditData } from "@/lib/store";
 import { submitAudit, runSimulation } from "@/lib/api";
@@ -57,7 +57,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 export default function QuestionnaireForm() {
   const router = useRouter();
-  const { setAuditData, setAuditResult, setSimulationResult, setCurrentStep, fetchedGroups } = useStore();
+  const { setAuditData, setAuditResult, setSimulationResult, setCurrentStep, fetchedGroups, formSuggestions, fetchedDomain } = useStore();
   const [section, setSection] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -71,6 +71,26 @@ export default function QuestionnaireForm() {
 
   const update = (key: keyof AuditData, val: AuditData[keyof AuditData]) =>
     setForm((f) => ({ ...f, [key]: val }));
+
+  useEffect(() => {
+    if (formSuggestions) {
+      setForm((f) => ({
+        ...f,
+        ...(fetchedDomain ? { domain: fetchedDomain } : {}),
+        use_case: formSuggestions.use_case,
+        target_population: formSuggestions.target_population,
+        sampling_plan: formSuggestions.sampling_plan,
+        data_sources: formSuggestions.data_sources,
+        features_planned: formSuggestions.features_planned,
+        ground_truth_definition: formSuggestions.ground_truth_definition,
+        labeler_description: formSuggestions.labeler_description,
+        exclusion_criteria: formSuggestions.exclusion_criteria,
+        historical_data_used: formSuggestions.historical_data_used,
+        sensitive_attributes: formSuggestions.sensitive_attributes,
+        deployment_context: formSuggestions.deployment_context,
+      }));
+    }
+  }, [formSuggestions, fetchedDomain]);
 
   const handleSubmit = async () => {
     setLoading(true);
@@ -154,7 +174,7 @@ export default function QuestionnaireForm() {
           <button
             type="button"
             aria-label={form.historical_data_used ? "Disable historical data" : "Enable historical data"}
-            aria-pressed={form.historical_data_used ? "true" : "false"}
+            aria-pressed={form.historical_data_used}
             onClick={() => update("historical_data_used", !form.historical_data_used)}
             className={`${styles.toggle} ${form.historical_data_used ? styles.toggleOn : styles.toggleOff}`}
           >
@@ -201,7 +221,7 @@ export default function QuestionnaireForm() {
       {error && <div className={styles.error}>{error}</div>}
 
       <div className={styles.actions}>
-        <button type="button" onClick={() => setForm(DEMO_SCENARIO)} className={styles.btnDemo}>
+        <button type="button" onClick={() => { setForm(DEMO_SCENARIO); setSection(3); }} className={styles.btnDemo}>
           Load Demo Scenario
         </button>
         <div className={styles.actionsRight}>

@@ -1,10 +1,9 @@
 import google.generativeai as genai
-import os
-import json
+import httpx
+import os, json, re
 from models.schemas import AgentResult, AgentVerdict, ConflictItem
 
 genai.configure(api_key=os.getenv("GEMINI_API_KEY", ""))
-model = genai.GenerativeModel("gemini-1.5-flash")
 
 AGENT_PROMPTS = {
     "regulator": {
@@ -43,21 +42,9 @@ DEMO_VERDICTS = {
 }
 
 
-def run_agent(agent_name: str, audit_data: dict, simulation_data: dict) -> AgentResult:
+def _build_prompt(agent_name: str, audit_data: dict, simulation_data: dict) -> str:
     config = AGENT_PROMPTS[agent_name]
-
-    if os.getenv("DEMO_MODE") == "true":
-        data = DEMO_VERDICTS[agent_name]
-        return AgentResult(
-            agent=agent_name,
-            verdict=AgentVerdict(data["verdict"]),
-            fairness_definition=config["fairness_def"],
-            reasoning=data["reasoning"],
-            specific_flags=data["specific_flags"],
-        )
-
-    prompt = f"""
-You are evaluating a proposed AI dataset collection plan for bias risk.
+    return f"""You are evaluating a proposed AI dataset collection plan for bias risk.
 
 Your perspective: {config['perspective']}
 Your fairness definition: {config['fairness_def']}
@@ -81,11 +68,53 @@ Based ONLY on your perspective and fairness definition, return JSON:
   "specific_flags": ["list", "of", "specific", "concerns"]
 }}
 
-Return ONLY valid JSON, no markdown.
-"""
+Return ONLY valid JSON, no markdown."""
 
-    response = model.generate_content(prompt)
-    data = json.loads(response.text.strip())
+
+async def _call_openrouter(prompt: str) -> dict:
+    async with httpx.AsyncClient(timeout=30) as client:
+        res = await client.post(
+            "https://openrouter.ai/api/v1/chat/completions",
+            headers={
+                "Authorization": f"Bearer {os.getenv('OPENROUTER_API_KEY')}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": "nvidia/nemotron-3-super-120b-a12b:free",
+                "messages": [{"role": "user", "content": prompt}],
+            }
+        )
+    res.raise_for_status()
+    text = res.json()["choices"][0]["message"]["content"]
+    return json.loads(re.sub(r'```json|```', '', text.strip()).strip())
+
+
+async def _call_gemini(prompt: str) -> dict:
+    model = genai.GenerativeModel("gemini-2.0-flash")
+    r = model.generate_content(prompt)
+    return json.loads(re.sub(r'```json|```', '', r.text.strip()).strip())
+
+
+async def run_agent(agent_name: str, audit_data: dict, simulation_data: dict) -> AgentResult:
+    config = AGENT_PROMPTS[agent_name]
+    prompt = _build_prompt(agent_name, audit_data, simulation_data)
+
+    data = None
+
+    if os.getenv("OPENROUTER_API_KEY"):
+        try:
+            data = await _call_openrouter(prompt)
+        except Exception as e:
+            print(f"[arbitration] OpenRouter failed for {agent_name}: {e}")
+
+    if data is None and os.getenv("GEMINI_API_KEY"):
+        try:
+            data = await _call_gemini(prompt)
+        except Exception as e:
+            print(f"[arbitration] Gemini failed for {agent_name}: {e}")
+
+    if data is None:
+        data = DEMO_VERDICTS[agent_name]
 
     return AgentResult(
         agent=agent_name,
@@ -96,10 +125,10 @@ Return ONLY valid JSON, no markdown.
     )
 
 
-def detect_conflicts(agents: list[AgentResult]) -> list[ConflictItem]:
+def detect_conflicts(agents: list) -> list:
     conflicts = []
     for i, a in enumerate(agents):
-        for b in agents[i + 1 :]:
+        for b in agents[i + 1:]:
             if a.verdict != b.verdict:
                 verdicts = {a.verdict, b.verdict}
                 if AgentVerdict.BLOCK in verdicts and AgentVerdict.PASS in verdicts:
@@ -109,12 +138,10 @@ def detect_conflicts(agents: list[AgentResult]) -> list[ConflictItem]:
                     conflict_type = "soft_conflict"
                     desc = f"{a.agent.title()} ({a.verdict}) and {b.agent.title()} ({b.verdict}) disagree on acceptable risk level"
 
-                conflicts.append(
-                    ConflictItem(
-                        agent_a=a.agent,
-                        agent_b=b.agent,
-                        conflict_type=conflict_type,
-                        description=desc,
-                    )
-                )
+                conflicts.append(ConflictItem(
+                    agent_a=a.agent,
+                    agent_b=b.agent,
+                    conflict_type=conflict_type,
+                    description=desc,
+                ))
     return conflicts

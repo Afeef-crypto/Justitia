@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import ProgressBar from "@/components/ProgressBar";
+import Navbar from "@/components/Navbar";
 import ExplainerSidebar from "@/components/ExplainerSidebar";
 
 const fraunces = Fraunces({
@@ -20,7 +20,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Justicia — Bias Prevention System",
+  title: "Justitia — Bias Prevention System",
   description: "Pre-design AI bias prevention & fairness arbitration for Google Solutions Challenge 2026",
 };
 
@@ -32,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${fraunces.variable} ${jakarta.variable}`}>
       <body>
-        <ProgressBar />
+        <Navbar />
         <main>{children}</main>
         <ExplainerSidebar />
       </body>

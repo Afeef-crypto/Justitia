@@ -10,7 +10,7 @@ export default function AuditPage() {
         <h1 className={styles.title}>Dataset Collection Audit</h1>
         <p className={styles.subtitle}>
           Answer 12 questions about your AI use-case and data collection plan.
-          Justicia will simulate bias before any data exists.
+          Justitia will simulate bias before any data exists.
         </p>
       </div>
       <div className={styles.card}>

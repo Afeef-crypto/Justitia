@@ -18,16 +18,6 @@ async def check_gate(request: GateCheckRequest):
             can_proceed=False,
         )
 
-    if request.mitigations_applied:
-        return GateCheckResponse(
-            charter_id=charter.charter_id,
-            risk_score=0.28,
-            decision=GateDecision.PASS,
-            blocking_reasons=[],
-            required_mitigations=[],
-            can_proceed=True,
-        )
-
     blocking = []
     if charter.risk_score >= request.risk_threshold:
         blocking.append(f"Risk score {charter.risk_score} exceeds threshold {request.risk_threshold}")

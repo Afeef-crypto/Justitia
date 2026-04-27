@@ -26,7 +26,7 @@ const SUGGESTED_QUESTIONS = [
   "What happens after a CONDITIONAL decision?",
 ]
 
-const GEMINI_MODEL = "gemini-1.5-flash"
+const OPENROUTER_MODEL = "nvidia/nemotron-3-super-120b-a12b:free"
 
 export default function ExplainerSidebar() {
   const store = useStore()
@@ -56,12 +56,31 @@ export default function ExplainerSidebar() {
 
   // Auto-open on arbitration conflicts
   useEffect(() => {
-    if (store.arbitrationResult?.conflicts?.length > 0 && messages.length < 2) {
+    if ((store.arbitrationResult?.conflicts?.length ?? 0) > 0 && messages.length < 2) {
       setOpen(true)
       setMessages(prev => [...prev, { role: "assistant", content: "The agents disagreed. This matters — it means there's no clean answer here. Want me to explain the conflict?" }])
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [store.arbitrationResult])
+
+  // Update sidebar when gate re-evaluates after mitigations
+  useEffect(() => {
+    if (!store.gateResult) return
+    const decision = store.gateResult.decision
+    const score = store.gateResult.risk_score.toFixed(2)
+    if (decision === "PASS") {
+      setMessages(prev => [...prev, {
+        role: "assistant",
+        content: `Mitigations applied — risk score is now ${score} and the gate is ${decision}. The dataset collection plan is cleared to proceed.`
+      }])
+    } else if (decision === "CONDITIONAL") {
+      setMessages(prev => [...prev, {
+        role: "assistant",
+        content: `Re-evaluated: risk score ${score}, gate is CONDITIONAL. Some mitigations still required before data collection can proceed.`
+      }])
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [store.gateResult?.decision, store.gateResult?.risk_score])
 
   const buildSystemPrompt = () => {
     const step = store.currentStep ?? 0
@@ -96,9 +115,17 @@ export default function ExplainerSidebar() {
         mitigations: store.charter.mitigations,
         unresolved_conflicts: store.charter.unresolved_conflicts,
       } : null,
+      gate: store.gateResult ? {
+        risk_score: store.gateResult.risk_score,
+        decision: store.gateResult.decision,
+        can_proceed: store.gateResult.can_proceed,
+        blocking_reasons: store.gateResult.blocking_reasons,
+        required_mitigations: store.gateResult.required_mitigations,
+        note: "This is the CURRENT gate evaluation — may reflect mitigations applied after the charter was generated. Always use this over charter.gate_decision.",
+      } : null,
     }, null, 2)
 
-    return `You are Justitia, an AI assistant embedded in the Justicia bias prevention platform.
+    return `You are Justitia, an AI assistant embedded in the Justitia bias prevention platform.
 
 Your job: explain what happened in the bias audit pipeline to the user. Be specific to their actual data.
 
@@ -109,7 +136,7 @@ Rules:
 - 2-4 sentences unless the user asks to elaborate.
 - Plain language. Define technical terms when you use them.
 - Only reference data that exists in the pipeline state above. Never invent numbers.
-- If asked something outside Justicia's pipeline, say: "I can only help with what's in this audit."
+- If asked something outside Justitia's pipeline, say: "I can only help with what's in this audit."
 - Tone: direct, calm, expert. Not chatty.
 - If pipeline state is null, tell them to run the audit first.
 
@@ -125,29 +152,45 @@ You can explain: what flags mean, why agents disagreed, what risk scores imply, 
     setLoading(true)
 
     try {
-      const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY
-      if (!apiKey) throw new Error("NEXT_PUBLIC_GEMINI_API_KEY not set")
+      const openrouterKey = process.env.NEXT_PUBLIC_OPENROUTER_API_KEY
+      const geminiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY
+      if (!openrouterKey && !geminiKey) throw new Error("No API key set")
 
-      // Convert messages to Gemini format (assistant → model)
-      const contents = newMessages.map(m => ({
-        role: m.role === "assistant" ? "model" : "user",
-        parts: [{ text: m.content }]
-      }))
+      let reply: string
 
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`,
-        {
+      if (openrouterKey) {
+        const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Authorization": `Bearer ${openrouterKey}`, "Content-Type": "application/json" },
           body: JSON.stringify({
-            system_instruction: { parts: [{ text: buildSystemPrompt() }] },
-            contents,
+            model: OPENROUTER_MODEL,
+            messages: [
+              { role: "system", content: buildSystemPrompt() },
+              ...newMessages.map(m => ({ role: m.role, content: m.content }))
+            ],
           })
-        }
-      )
-
-      const data = await res.json()
-      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text ?? "Something went wrong."
+        })
+        const data = await res.json()
+        reply = data.choices?.[0]?.message?.content ?? "Something went wrong."
+      } else {
+        const contents = newMessages.map(m => ({
+          role: m.role === "assistant" ? "model" : "user",
+          parts: [{ text: m.content }]
+        }))
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${geminiKey}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              system_instruction: { parts: [{ text: buildSystemPrompt() }] },
+              contents,
+            })
+          }
+        )
+        const data = await res.json()
+        reply = data.candidates?.[0]?.content?.parts?.[0]?.text ?? "Something went wrong."
+      }
       setMessages(prev => [...prev, { role: "assistant", content: reply }])
     } catch {
       setMessages(prev => [...prev, { role: "assistant", content: "API error. Check your connection." }])

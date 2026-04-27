@@ -3,8 +3,9 @@ import { useState } from "react"
 import { useStore } from "@/lib/store"
 
 export default function GeographyFetchPanel() {
-  const { fetchedGroups, setFetchedGroups, auditData } = useStore()
+  const { fetchedGroups, setFetchedGroups, setFetchedGeography, setFormSuggestions, auditData } = useStore()
   const [geography, setGeography] = useState("")
+  const [domain, setDomain] = useState(auditData?.domain || "healthcare")
   const [loading, setLoading] = useState(false)
   const [summary, setSummary] = useState("")
   const [grounded, setGrounded] = useState(false)
@@ -26,6 +27,8 @@ export default function GeographyFetchPanel() {
       setFetchedGroups(data.groups)
       setSummary(data.raw_summary)
       setGrounded(data.grounded)
+      setFetchedGeography(geography, domain)
+      if (data.form_suggestions) setFormSuggestions(data.form_suggestions)
     } catch (e) {
       console.error(e)
     } finally {
@@ -44,9 +47,37 @@ export default function GeographyFetchPanel() {
       <p style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--muted)", marginBottom: 4, letterSpacing: "0.08em" }}>
         OPTIONAL — GROUND IN REAL DATA
       </p>
-      <p style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "var(--text)", marginBottom: 16 }}>
+      <p style={{ fontFamily: "var(--font-body)", fontSize: 14, color: "var(--text)", marginBottom: 12 }}>
         Enter a geography to fetch real census/WHO demographic baselines for the simulation.
       </p>
+
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
+        {[
+          "rural India", "sub-Saharan Africa", "rural Kenya", "southern United States",
+          "rural China", "Brazil northeast", "rural Nigeria", "rural Bangladesh",
+          "Appalachian US", "rural Mexico", "South Africa", "rural Indonesia",
+          "Pakistan", "rural Ethiopia", "Southeast Asia", "rural Pakistan",
+        ].map(g => (
+          <button
+            key={g}
+            type="button"
+            onClick={() => { setGeography(g) }}
+            style={{
+              padding: "4px 10px",
+              borderRadius: 100,
+              border: `1px solid ${geography === g ? "var(--teal)" : "var(--border)"}`,
+              background: geography === g ? "rgba(0,200,150,0.08)" : "transparent",
+              color: geography === g ? "var(--teal)" : "var(--muted)",
+              fontFamily: "var(--font-body)",
+              fontSize: 12,
+              cursor: "pointer",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {g}
+          </button>
+        ))}
+      </div>
 
       <div style={{ display: "flex", gap: 8 }}>
         <input
@@ -119,7 +150,7 @@ export default function GeographyFetchPanel() {
             ))}
           </div>
           <button
-            onClick={() => { setFetchedGroups(null); setSummary("") }}
+            onClick={() => { setFetchedGroups(null); setSummary(""); setFetchedGeography(null, null); setFormSuggestions(null) }}
             style={{
               marginTop: 10, background: "none", border: "none",
               fontFamily: "var(--font-body)", fontSize: 12,

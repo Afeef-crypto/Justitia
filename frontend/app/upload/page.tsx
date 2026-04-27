@@ -1,11 +1,11 @@
 "use client"
 import { useState, useRef } from "react"
 import { useRouter } from "next/navigation"
-import { useJusticiaStore } from "@/lib/store"
+import { useStore } from "@/lib/store"
 
 export default function UploadPage() {
   const router = useRouter()
-  const { setCharter } = useJusticiaStore()
+  const { setCharter } = useStore()
   const fileRef = useRef<HTMLInputElement>(null)
 
   const [file, setFile] = useState<File | null>(null)
@@ -78,7 +78,7 @@ export default function UploadPage() {
           Already have a dataset?
         </h1>
         <p style={{ fontFamily: "var(--font-body)", color: "var(--muted)", marginBottom: 48, fontSize: 16 }}>
-          Upload a CSV. Justicia scans for demographic underrepresentation, missing data bias, outcome disparity, and proxy features — then generates the same Bias Risk Charter.
+          Upload a CSV. Justitia scans for demographic underrepresentation, missing data bias, outcome disparity, and proxy features — then generates the same Bias Risk Charter.
         </p>
 
         {/* File Drop Zone */}

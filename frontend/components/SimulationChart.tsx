@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import {
   BarChart,
   Bar,
@@ -23,7 +24,12 @@ function getBarColor(pct: number) {
 }
 
 export default function SimulationChart({ groups }: Props) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   const data = [...groups].sort((a, b) => a.underrepresentation_pct - b.underrepresentation_pct);
+
+  if (!mounted) return <div style={{ height: Math.max(300, groups.length * 52) }} />;
 
   return (
     <div style={{ width: "100%", height: Math.max(300, data.length * 52) }}>
@@ -63,7 +69,7 @@ export default function SimulationChart({ groups }: Props) {
             }}
             formatter={(val) => [`${Number(val).toFixed(1)}%`, "Underrepresentation"]}
           />
-          <Bar dataKey="underrepresentation_pct" radius={[0, 4, 4, 0]} maxBarSize={32}>
+          <Bar dataKey="underrepresentation_pct" radius={[0, 4, 4, 0]} maxBarSize={32} minPointSize={3}>
             {data.map((entry, i) => (
               <Cell key={i} fill={getBarColor(entry.underrepresentation_pct)} />
             ))}

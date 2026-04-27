@@ -99,6 +99,20 @@ export interface FetchedGroup {
   source_note: string;
 }
 
+export interface FormSuggestions {
+  use_case: string;
+  target_population: string;
+  sampling_plan: string;
+  data_sources: string[];
+  features_planned: string[];
+  ground_truth_definition: string;
+  labeler_description: string;
+  exclusion_criteria: string;
+  historical_data_used: boolean;
+  sensitive_attributes: string[];
+  deployment_context: string;
+}
+
 interface JusticiaStore {
   auditData: AuditData | null;
   auditResult: AuditResult | null;
@@ -108,6 +122,9 @@ interface JusticiaStore {
   gateResult: GateResult | null;
   currentStep: number;
   fetchedGroups: FetchedGroup[] | null;
+  fetchedGeography: string | null;
+  fetchedDomain: string | null;
+  formSuggestions: FormSuggestions | null;
 
   setAuditData: (data: AuditData) => void;
   setAuditResult: (result: AuditResult) => void;
@@ -117,6 +134,9 @@ interface JusticiaStore {
   setGateResult: (result: GateResult) => void;
   setCurrentStep: (step: number) => void;
   setFetchedGroups: (groups: FetchedGroup[] | null) => void;
+  setFetchedGeography: (geography: string | null, domain: string | null) => void;
+  setFormSuggestions: (suggestions: FormSuggestions | null) => void;
+  reset: () => void;
 }
 
 export const useStore = create<JusticiaStore>()(persist((set) => ({
@@ -128,6 +148,9 @@ export const useStore = create<JusticiaStore>()(persist((set) => ({
   gateResult: null,
   currentStep: 0,
   fetchedGroups: null,
+  fetchedGeography: null,
+  fetchedDomain: null,
+  formSuggestions: null,
 
   setAuditData: (data) => set({ auditData: data }),
   setAuditResult: (result) => set({ auditResult: result }),
@@ -137,6 +160,14 @@ export const useStore = create<JusticiaStore>()(persist((set) => ({
   setGateResult: (result) => set({ gateResult: result }),
   setCurrentStep: (step) => set({ currentStep: step }),
   setFetchedGroups: (groups) => set({ fetchedGroups: groups }),
+  setFetchedGeography: (geography, domain) => set({ fetchedGeography: geography, fetchedDomain: domain }),
+  setFormSuggestions: (suggestions) => set({ formSuggestions: suggestions }),
+  reset: () => set({
+    auditData: null, auditResult: null, simulationResult: null,
+    arbitrationResult: null, charter: null, gateResult: null,
+    currentStep: 0, fetchedGroups: null, fetchedGeography: null,
+    fetchedDomain: null, formSuggestions: null,
+  }),
 }), { name: "justicia-store" }));
 
 export const useJusticiaStore = useStore;
