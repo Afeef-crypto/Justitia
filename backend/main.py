@@ -5,7 +5,7 @@ from routes import audit, simulation, arbitration, charter, gate
 from dotenv import load_dotenv
 
 load_dotenv()
-
+#
 app = FastAPI(title="Justicia API", version="1.0.0")
 
 _extra = os.getenv("ALLOWED_ORIGINS", "")
