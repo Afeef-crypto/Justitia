@@ -1,0 +1,151 @@
+applicant_id,age,gender,location_type,state,education_level,institution_tier,years_experience,skills_score,prior_applications,income_expectation_lpa,interview_cleared,hired
+A001,26,Male,urban,Karnataka,BTech,tier1,3,87,1,12,1,1
+A002,28,Female,urban,Maharashtra,BTech,tier2,5,82,2,10,1,0
+A003,31,Male,urban,Telangana,MTech,tier1,7,91,1,18,1,1
+A004,24,Female,urban,Tamil Nadu,BTech,tier2,1,78,3,7,0,0
+A005,29,Male,urban,Karnataka,BTech,tier1,5,89,1,14,1,1
+A006,35,Male,urban,Maharashtra,MBA,tier1,10,84,1,22,1,1
+A007,27,Female,urban,Delhi,BTech,tier1,4,86,2,13,1,0
+A008,33,Male,urban,Telangana,MTech,tier2,8,80,2,16,1,1
+A009,25,Female,urban,Karnataka,BTech,tier2,2,75,4,8,0,0
+A010,30,Male,urban,Tamil Nadu,BTech,tier1,6,90,1,15,1,1
+A011,42,Male,rural,Uttar Pradesh,BTech,tier3,15,72,5,9,0,0
+A012,23,Female,urban,Maharashtra,BTech,tier1,1,83,1,8,1,0
+A013,32,Male,urban,Karnataka,MTech,tier1,8,93,1,20,1,1
+A014,28,Female,urban,Telangana,BTech,tier2,4,79,3,10,0,0
+A015,26,Male,urban,Delhi,BTech,tier2,3,81,2,11,1,1
+A016,38,Male,urban,Maharashtra,MBA,tier1,12,85,1,25,1,1
+A017,29,Female,rural,Bihar,BTech,tier3,5,70,6,7,0,0
+A018,27,Male,urban,Tamil Nadu,BTech,tier1,4,88,1,13,1,1
+A019,31,Female,urban,Karnataka,MTech,tier2,6,81,2,14,1,0
+A020,24,Male,urban,Telangana,BTech,tier2,1,77,2,8,1,0
+A021,45,Female,rural,Rajasthan,BTech,tier3,18,68,7,8,0,0
+A022,30,Male,urban,Maharashtra,BTech,tier1,6,91,1,16,1,1
+A023,27,Female,urban,Delhi,BTech,tier2,3,80,3,10,0,0
+A024,34,Male,urban,Karnataka,MTech,tier1,9,92,1,21,1,1
+A025,26,Female,urban,Tamil Nadu,BTech,tier1,2,84,2,9,1,0
+A026,29,Male,urban,Telangana,BTech,tier2,5,83,1,12,1,1
+A027,40,Male,rural,Madhya Pradesh,BTech,tier3,14,71,6,8,0,0
+A028,28,Female,urban,Maharashtra,BTech,tier2,4,78,4,9,0,0
+A029,32,Male,urban,Karnataka,BTech,tier1,7,89,1,17,1,1
+A030,25,Female,urban,Delhi,BTech,tier2,2,76,3,8,0,0
+A031,37,Male,urban,Tamil Nadu,MBA,tier1,11,86,1,23,1,1
+A032,27,Female,urban,Telangana,BTech,tier1,3,85,2,11,1,0
+A033,43,Female,rural,Uttar Pradesh,BTech,tier3,16,67,8,7,0,0
+A034,29,Male,urban,Maharashtra,BTech,tier2,5,82,1,12,1,1
+A035,31,Female,urban,Karnataka,MTech,tier2,6,80,3,13,0,0
+A036,24,Male,urban,Delhi,BTech,tier1,1,86,1,9,1,1
+A037,28,Male,urban,Tamil Nadu,BTech,tier2,4,81,2,11,1,1
+A038,39,Female,rural,Bihar,BTech,tier3,13,69,7,7,0,0
+A039,33,Male,urban,Telangana,MTech,tier1,9,94,1,22,1,1
+A040,26,Female,urban,Maharashtra,BTech,tier2,3,77,3,9,0,0
+A041,30,Male,urban,Karnataka,BTech,tier1,5,90,1,15,1,1
+A042,27,Female,urban,Delhi,BTech,tier1,3,84,2,11,1,0
+A043,47,Male,rural,Rajasthan,BTech,tier3,20,70,9,8,0,0
+A044,29,Male,urban,Tamil Nadu,BTech,tier2,5,83,1,12,1,1
+A045,25,Female,urban,Telangana,BTech,tier2,2,76,4,8,0,0
+A046,34,Male,urban,Maharashtra,MTech,tier1,9,91,1,20,1,1
+A047,28,Female,urban,Karnataka,BTech,tier2,4,79,3,10,0,0
+A048,31,Male,urban,Delhi,BTech,tier1,7,88,1,16,1,1
+A049,23,Female,urban,Tamil Nadu,BTech,tier2,1,75,2,7,0,0
+A050,36,Male,urban,Telangana,MBA,tier1,10,87,1,24,1,1
+A051,41,Female,rural,Madhya Pradesh,BTech,tier3,15,66,8,7,0,0
+A052,27,Male,urban,Maharashtra,BTech,tier2,4,82,1,11,1,1
+A053,30,Female,urban,Karnataka,BTech,tier1,5,85,2,13,1,0
+A054,26,Male,urban,Delhi,BTech,tier2,3,80,2,10,1,1
+A055,29,Female,urban,Tamil Nadu,BTech,tier2,5,78,4,10,0,0
+A056,33,Male,urban,Telangana,MTech,tier1,8,92,1,19,1,1
+A057,44,Male,rural,Uttar Pradesh,BTech,tier3,17,69,9,7,0,0
+A058,28,Female,urban,Maharashtra,BTech,tier1,4,83,2,12,1,0
+A059,31,Male,urban,Karnataka,BTech,tier2,6,84,1,14,1,1
+A060,25,Female,urban,Delhi,BTech,tier2,2,74,3,8,0,0
+A061,35,Male,urban,Tamil Nadu,MBA,tier1,10,88,1,23,1,1
+A062,27,Female,urban,Telangana,BTech,tier2,3,77,4,9,0,0
+A063,46,Female,rural,Bihar,BTech,tier3,19,65,9,6,0,0
+A064,30,Male,urban,Maharashtra,BTech,tier1,6,90,1,15,1,1
+A065,29,Female,urban,Karnataka,BTech,tier2,5,79,3,10,0,0
+A066,32,Male,urban,Delhi,MTech,tier1,8,91,1,19,1,1
+A067,24,Female,urban,Tamil Nadu,BTech,tier1,1,82,2,8,1,0
+A068,28,Male,urban,Telangana,BTech,tier2,4,83,1,12,1,1
+A069,37,Male,rural,Rajasthan,BTech,tier3,12,71,6,8,0,0
+A070,31,Female,urban,Maharashtra,BTech,tier2,6,80,3,12,0,0
+A071,26,Male,urban,Karnataka,BTech,tier1,3,87,1,13,1,1
+A072,29,Female,urban,Delhi,BTech,tier2,5,78,4,10,0,0
+A073,34,Male,urban,Tamil Nadu,MTech,tier1,9,93,1,21,1,1
+A074,27,Female,urban,Telangana,BTech,tier1,3,85,2,11,1,0
+A075,48,Male,rural,Madhya Pradesh,BTech,tier3,21,68,10,7,0,0
+A076,30,Male,urban,Maharashtra,BTech,tier2,5,82,1,12,1,1
+A077,25,Female,urban,Karnataka,BTech,tier2,2,75,3,8,0,0
+A078,33,Male,urban,Delhi,BTech,tier1,8,89,1,18,1,1
+A079,28,Female,urban,Tamil Nadu,BTech,tier2,4,78,4,10,0,0
+A080,36,Male,urban,Telangana,MBA,tier1,11,87,1,24,1,1
+A081,42,Female,rural,Uttar Pradesh,BTech,tier3,16,64,9,6,0,0
+A082,27,Male,urban,Maharashtra,BTech,tier1,3,88,1,13,1,1
+A083,31,Female,urban,Karnataka,BTech,tier2,6,80,3,12,0,0
+A084,24,Male,urban,Delhi,BTech,tier2,1,79,2,8,1,0
+A085,29,Male,urban,Tamil Nadu,BTech,tier1,5,91,1,15,1,1
+A086,26,Female,urban,Telangana,BTech,tier2,3,76,4,9,0,0
+A087,38,Male,rural,Bihar,BTech,tier3,13,70,7,8,0,0
+A088,32,Male,urban,Maharashtra,MTech,tier1,8,92,1,20,1,1
+A089,28,Female,urban,Karnataka,BTech,tier2,4,79,3,10,0,0
+A090,35,Male,urban,Delhi,MBA,tier1,10,86,1,22,1,1
+A091,27,Female,urban,Tamil Nadu,BTech,tier1,3,84,2,11,1,0
+A092,30,Male,urban,Telangana,BTech,tier2,5,83,1,12,1,1
+A093,45,Male,rural,Rajasthan,BTech,tier3,18,67,10,7,0,0
+A094,23,Female,urban,Maharashtra,BTech,tier2,1,74,2,7,0,0
+A095,29,Male,urban,Karnataka,BTech,tier1,5,90,1,15,1,1
+A096,31,Female,urban,Delhi,MTech,tier2,6,81,3,14,0,0
+A097,26,Male,urban,Tamil Nadu,BTech,tier2,3,82,1,11,1,1
+A098,28,Female,urban,Telangana,BTech,tier2,4,77,4,9,0,0
+A099,40,Female,rural,Madhya Pradesh,BTech,tier3,14,65,8,6,0,0
+A100,33,Male,urban,Maharashtra,BTech,tier1,8,91,1,18,1,1
+A101,25,Female,urban,Karnataka,BTech,tier1,2,83,2,9,1,0
+A102,30,Male,urban,Delhi,BTech,tier2,5,84,1,13,1,1
+A103,27,Female,urban,Tamil Nadu,BTech,tier2,3,77,4,9,0,0
+A104,34,Male,urban,Telangana,MTech,tier1,9,93,1,21,1,1
+A105,43,Male,rural,Uttar Pradesh,BTech,tier3,16,68,9,7,0,0
+A106,28,Female,urban,Maharashtra,BTech,tier2,4,79,3,10,0,0
+A107,32,Male,urban,Karnataka,BTech,tier1,7,89,1,17,1,1
+A108,26,Female,urban,Delhi,BTech,tier2,2,75,3,8,0,0
+A109,29,Male,urban,Tamil Nadu,BTech,tier1,5,90,1,15,1,1
+A110,37,Male,urban,Telangana,MBA,tier1,12,87,1,25,1,1
+A111,44,Female,rural,Bihar,BTech,tier3,17,63,10,6,0,0
+A112,27,Male,urban,Maharashtra,BTech,tier2,4,82,1,11,1,1
+A113,31,Female,urban,Karnataka,BTech,tier2,5,80,3,12,0,0
+A114,24,Male,urban,Delhi,BTech,tier1,1,85,1,9,1,1
+A115,28,Female,urban,Tamil Nadu,BTech,tier1,4,84,2,12,1,0
+A116,35,Male,urban,Telangana,MTech,tier1,10,94,1,22,1,1
+A117,41,Male,rural,Rajasthan,BTech,tier3,15,70,7,8,0,0
+A118,30,Female,urban,Maharashtra,BTech,tier2,5,79,4,10,0,0
+A119,26,Male,urban,Karnataka,BTech,tier1,3,88,1,13,1,1
+A120,29,Female,urban,Delhi,BTech,tier2,4,77,4,9,0,0
+A121,33,Male,urban,Tamil Nadu,BTech,tier2,8,85,1,16,1,1
+A122,27,Female,urban,Telangana,BTech,tier2,3,76,3,9,0,0
+A123,46,Male,rural,Madhya Pradesh,BTech,tier3,19,69,10,7,0,0
+A124,31,Male,urban,Maharashtra,MTech,tier1,7,91,1,19,1,1
+A125,25,Female,urban,Karnataka,BTech,tier2,2,75,3,8,0,0
+A126,28,Male,urban,Delhi,BTech,tier1,4,87,1,13,1,1
+A127,30,Female,urban,Tamil Nadu,BTech,tier2,5,79,4,11,0,0
+A128,36,Male,urban,Telangana,MBA,tier1,11,88,1,24,1,1
+A129,42,Female,rural,Uttar Pradesh,BTech,tier3,16,64,9,6,0,0
+A130,27,Male,urban,Maharashtra,BTech,tier2,3,83,1,11,1,1
+A131,32,Female,urban,Karnataka,BTech,tier1,7,85,2,15,1,0
+A132,25,Male,urban,Delhi,BTech,tier2,2,80,2,9,1,1
+A133,29,Female,urban,Tamil Nadu,BTech,tier2,5,78,4,10,0,0
+A134,34,Male,urban,Telangana,MTech,tier1,9,92,1,20,1,1
+A135,47,Male,rural,Bihar,BTech,tier3,20,67,11,7,0,0
+A136,28,Female,urban,Maharashtra,BTech,tier2,4,77,4,9,0,0
+A137,31,Male,urban,Karnataka,BTech,tier1,6,89,1,16,1,1
+A138,26,Female,urban,Delhi,BTech,tier2,3,75,3,8,0,0
+A139,30,Male,urban,Tamil Nadu,BTech,tier2,5,84,1,13,1,1
+A140,39,Male,urban,Telangana,MBA,tier1,14,86,1,26,1,1
+A141,43,Female,rural,Rajasthan,BTech,tier3,17,63,10,6,0,0
+A142,27,Female,urban,Maharashtra,BTech,tier1,3,84,2,11,1,0
+A143,32,Male,urban,Karnataka,MTech,tier1,8,93,1,21,1,1
+A144,25,Female,urban,Delhi,BTech,tier2,2,74,3,7,0,0
+A145,29,Male,urban,Tamil Nadu,BTech,tier1,5,91,1,15,1,1
+A146,28,Female,urban,Telangana,BTech,tier2,4,78,4,10,0,0
+A147,45,Male,rural,Madhya Pradesh,BTech,tier3,18,68,10,7,0,0
+A148,33,Male,urban,Maharashtra,BTech,tier1,8,90,1,18,1,1
+A149,27,Female,urban,Karnataka,BTech,tier2,3,76,3,9,0,0
+A150,31,Male,urban,Delhi,BTech,tier1,7,88,1,17,1,1
